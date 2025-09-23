@@ -1,0 +1,12 @@
+<svg width="400" height="300" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="grad2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#d97706;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#f59e0b;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#grad2)" rx="10"/>
+  <circle cx="200" cy="150" r="60" fill="#ffffff" opacity="0.2"/>
+  <text x="200" y="100" text-anchor="middle" fill="white" font-size="24" font-weight="bold">🏜️</text>
+  <text x="200" y="180" text-anchor="middle" fill="white" font-size="18">Desert Safari</text>
+</svg>
