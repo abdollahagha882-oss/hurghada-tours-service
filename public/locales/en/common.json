@@ -1,0 +1,21 @@
+{
+  "navigation": {
+    "home": "Home",
+    "tours": "Tours", 
+    "about": "About",
+    "contact": "Contact"
+  },
+  "hero": {
+    "title": "Discover Amazing Tours in Hurghada",
+    "subtitle": "Experience the best of Red Sea adventures"
+  },
+  "tours": {
+    "diving": "Diving Adventure",
+    "safari": "Desert Safari",
+    "snorkeling": "Snorkeling",
+    "corals": "Coral Reef Exploration",
+    "luxor": "Luxor Trips", 
+    "cairo": "Cairo Trips",
+    "other": "Other Tours"
+  }
+}

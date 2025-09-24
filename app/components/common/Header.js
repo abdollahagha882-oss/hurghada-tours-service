@@ -1,56 +1,49 @@
 'use client'
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import Link from 'next/link'
-import LanguageSwitcher from './LanguageSwitcher'
 
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
-  const [isScrolled, setIsScrolled] = useState(false)
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50)
-    }
-    window.addEventListener('scroll', handleScroll)
-    return () => window.removeEventListener('scroll', handleScroll)
-  }, [])
 
   return (
-    <header className={`fixed w-full z-50 transition-all duration-300 ${
-      isScrolled ? 'bg-white/95 backdrop-blur-md shadow-lg' : 'bg-transparent'
-    }`}>
+    <header className="bg-white shadow-lg sticky top-0 z-50">
       <nav className="container mx-auto px-6 py-4">
         <div className="flex justify-between items-center">
-          <Link href="/" className="flex items-center space-x-2">
-            <div className="w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center">
-              <span className="text-white font-bold text-lg">HT</span>
+          {/* Logo */}
+          <Link href="/" className="flex items-center space-x-3">
+            <div className="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center">
+              <span className="text-white font-bold text-xl">HT</span>
             </div>
-            <span className={`text-2xl font-bold transition-colors duration-300 ${
-              isScrolled ? 'text-blue-600' : 'text-white'
-            }`}>HurghadaTours</span>
+            <div>
+              <div className="text-2xl font-bold text-blue-600">HurghadaTours</div>
+              <div className="text-sm text-gray-600">Best Travel Experiences</div>
+            </div>
           </Link>
-          
+
+          {/* Desktop Menu */}
           <div className="hidden lg:flex items-center space-x-8">
-            <Link href="/" className={`font-medium transition-colors duration-300 hover:text-blue-600 ${
-              isScrolled ? 'text-gray-700' : 'text-white'
-            }`}>Home</Link>
-            <Link href="/tours" className={`font-medium transition-colors duration-300 hover:text-blue-600 ${
-              isScrolled ? 'text-gray-700' : 'text-white'
-            }`}>Tours</Link>
-            <Link href="/about" className={`font-medium transition-colors duration-300 hover:text-blue-600 ${
-              isScrolled ? 'text-gray-700' : 'text-white'
-            }`}>About</Link>
-            <Link href="/contact" className={`font-medium transition-colors duration-300 hover:text-blue-600 ${
-              isScrolled ? 'text-gray-700' : 'text-white'
-            }`}>Contact</Link>
-            <LanguageSwitcher isScrolled={isScrolled} />
-            <button className="btn-secondary">Book Now</button>
+            <Link href="/" className="text-gray-700 hover:text-blue-600 font-medium">Home</Link>
+            <Link href="/tours" className="text-gray-700 hover:text-blue-600 font-medium">Tours</Link>
+            <Link href="/about" className="text-gray-700 hover:text-blue-600 font-medium">About</Link>
+            <Link href="/contact" className="text-gray-700 hover:text-blue-600 font-medium">Contact</Link>
+            
+            {/* Language Selector */}
+            <select className="border rounded-lg px-3 py-2 text-gray-700">
+              <option>English</option>
+              <option>Deutsch</option>
+              <option>Polski</option>
+              <option>Română</option>
+              <option>Čeština</option>
+            </select>
+
+            <button className="bg-orange-500 hover:bg-orange-600 text-white font-semibold py-2 px-6 rounded-lg">
+              Book Now
+            </button>
           </div>
 
+          {/* Mobile Menu Button */}
           <button 
-            className={`lg:hidden text-2xl transition-colors duration-300 ${
-              isScrolled ? 'text-gray-700' : 'text-white'
-            }`}
+            className="lg:hidden text-2xl text-gray-700"
             onClick={() => setIsMenuOpen(!isMenuOpen)}
           >
             ☰
@@ -58,17 +51,17 @@ export default function Header() {
         </div>
 
         {/* Mobile Menu */}
-        <div className={`lg:hidden transition-all duration-300 ${
-          isMenuOpen ? 'max-h-64 opacity-100' : 'max-h-0 opacity-0'
-        } overflow-hidden`}>
-          <div className="py-4 space-y-4">
-            <Link href="/" className="block text-gray-700 hover:text-blue-600 font-medium">Home</Link>
-            <Link href="/tours" className="block text-gray-700 hover:text-blue-600 font-medium">Tours</Link>
-            <Link href="/about" className="block text-gray-700 hover:text-blue-600 font-medium">About</Link>
-            <Link href="/contact" className="block text-gray-700 hover:text-blue-600 font-medium">Contact</Link>
-            <button className="btn-secondary w-full">Book Now</button>
+        {isMenuOpen && (
+          <div className="lg:hidden mt-4 bg-white border rounded-lg p-4">
+            <Link href="/" className="block py-2 text-gray-700 hover:text-blue-600">Home</Link>
+            <Link href="/tours" className="block py-2 text-gray-700 hover:text-blue-600">Tours</Link>
+            <Link href="/about" className="block py-2 text-gray-700 hover:text-blue-600">About</Link>
+            <Link href="/contact" className="block py-2 text-gray-700 hover:text-blue-600">Contact</Link>
+            <button className="w-full bg-orange-500 hover:bg-orange-600 text-white font-semibold py-2 px-6 rounded-lg mt-4">
+              Book Now
+            </button>
           </div>
-        </div>
+        )}
       </nav>
     </header>
   )
